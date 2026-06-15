@@ -1,0 +1,65 @@
+# 开发环境配置
+# 敏感信息通过 .env 文件配置
+
+# MySQL数据源配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT:3306}/text2sql_agent?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+  
+  # Redis配置
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:}
+      database: 14
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# Qdrant向量数据库配置
+qdrant:
+  host: ${QDRANT_HOST}
+  port: ${QDRANT_HTTP_PORT:6333}
+
+# Embedding配置（DashScope）
+embedding:
+  api-key: ${DASHSCOPE_API_KEY}
+
+# AgentScope配置
+agentscope:
+  model: ${AGENTSCOPE_MODEL:dashscope:qwen-plus}
+  api-key: ${DASHSCOPE_API_KEY}
+  workspace: .agentscope/workspace
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# MyBatis-Plus SQL日志（开发环境开启）
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置（开发环境DEBUG级别）
+logging:
+  level:
+    com.text2sql: DEBUG
+    io.agentscope: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

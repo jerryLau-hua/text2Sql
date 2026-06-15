@@ -1,0 +1,36 @@
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 构建产物
+target/
+dist/
+build/
+*.class
+*.jar
+*.war
+
+# 依赖
+node_modules/
+.mvn/wrapper/maven-wrapper.jar
+
+# 日志
+*.log
+logs/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 敏感配置
+*-secret*.yml
+*-secret*.yaml
+
+# AgentScope工作区
+.agentscope/workspace/

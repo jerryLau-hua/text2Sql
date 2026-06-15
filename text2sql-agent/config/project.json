@@ -1,0 +1,15 @@
+{
+  "project_name": "text2sql-agent",
+  "version": "1.0.0",
+  "tech_stack": [
+    "Spring Boot",
+    "AgentScope",
+    "MyBatis-Plus"
+  ],
+  "created_at": "2026-06-04T09:19:56.362835",
+  "documentation": {
+    "requirements": "docs/requirements.md",
+    "design": "docs/design.md",
+    "table_structure": "docs/table_structure.md"
+  }
+}

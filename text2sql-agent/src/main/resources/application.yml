@@ -1,0 +1,82 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /text2sql
+
+spring:
+  application:
+    name: text2sql-agent
+  profiles:
+    active: dev
+
+# dotenv 配置
+dotenv:
+  enabled: true
+  
+  # SQL初始化配置
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: true
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.text2sql.agent.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+
+# Qdrant向量数据库配置
+qdrant:
+  collection-name: text2sql-schema
+  vector-size: 1152
+
+# Embedding配置（DashScope）
+embedding:
+  model: ${EMBEDDING_MODEL:tongyi-embedding-vision-plus-2026-03-06}
+  dimensions: ${EMBEDDING_DIMENSIONS:1152}
+
+# 应用自定义配置
+app:
+  # SQL安全配置
+  sql:
+    safety:
+      read-only: true
+      blocked-keywords: INSERT,UPDATE,DELETE,DROP,ALTER,CREATE,TRUNCATE,GRANT,REVOKE
+      timeout: 30
+      max-rows: 1000
+  
+  # RAG配置
+  rag:
+    vector-weight: 0.7
+    keyword-weight: 0.3
+    similarity-threshold: 0.6
+    top-k: 3
+    rerank-enabled: true
+  
+  # 技能仓库配置
+  skill:
+    enabled: true
+    success-rate-threshold: 0.7
+
+# Actuator健康检查（限制暴露信息）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# JWT配置（必须通过环境变量设置）
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}

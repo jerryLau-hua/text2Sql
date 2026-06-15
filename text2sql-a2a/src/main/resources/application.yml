@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: text2sql-a2a
+
+# 主模块 API 配置
+text2sql:
+  api:
+    url: ${TEXT2SQL_API_URL:http://localhost:8080/text2sql/api/v1}
+
+logging:
+  level:
+    com.text2sql.a2a: DEBUG
